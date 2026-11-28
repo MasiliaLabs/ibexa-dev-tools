@@ -1,0 +1,10 @@
+name: CI
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+
+jobs:
+    php:
+        uses: ./.github/workflows/php.yml
