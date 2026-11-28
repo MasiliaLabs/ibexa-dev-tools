@@ -4,7 +4,12 @@ All notable changes to `masilia/ibexa-dev-tools` are documented here. The format
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-11-28
+
 ### Added
 - `config/phpstan.neon`: level 8, bleeding edge and the strict rules, shared by the Masilia packages.
+- The reusable GitHub workflow `.github/workflows/php.yml`: validate, `composer audit` (vulnerabilities fail, abandoned packages are reported), PHPUnit, PHPStan, and `--prefer-lowest`; cs-fixer and rector run in the packages that have adopted the presets.
 - The PHPStan rule `masilia.noSudoInRequestLayer`: `Repository::sudo()` is refused in the namespaces `Controller` and `Templating`.
 - `CsFixerConfig::create()` and `RectorConfig::create()`: the PHP CS Fixer (`@Symfony`, `@PHP83Migration`) and Rector (PHP 8.3, Symfony and Doctrine attributes) presets of the packages.
+
+[0.1.0]: https://github.com/MasiliaLabs/ibexa-dev-tools/releases/tag/0.1.0
