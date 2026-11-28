@@ -5,13 +5,14 @@ declare(strict_types=1);
 namespace Masilia\DevTools;
 
 use PhpCsFixer\Config;
+use PhpCsFixer\ConfigInterface;
 use PhpCsFixer\Finder;
 
 /** The coding style of the Masilia packages. From a package: `return Masilia\DevTools\CsFixerConfig::create(__DIR__);` in its `.php-cs-fixer.dist.php`. */
 final class CsFixerConfig
 {
     /** @param list<string> $directories relative to $root */
-    public static function create(string $root, array $directories = ['src', 'tests']): Config
+    public static function create(string $root, array $directories = ['src', 'tests']): ConfigInterface
     {
         $paths = array_values(array_filter(
             array_map(static fn (string $directory): string => $root.'/'.$directory, $directories),
