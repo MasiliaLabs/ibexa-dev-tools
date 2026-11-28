@@ -18,10 +18,10 @@ use PHPStan\Type\ObjectType;
  */
 final class NoSudoInRequestLayerRule implements Rule
 {
-    private const REPOSITORY = 'Ibexa\Contracts\Core\Repository\Repository';
+    private const string REPOSITORY = \Ibexa\Contracts\Core\Repository\Repository::class;
 
     /** The namespaces of the code that answers a request. */
-    private const REQUEST_LAYERS = ['\Controller\\', '\Templating\\'];
+    private const array REQUEST_LAYERS = ['\Controller\\', '\Templating\\'];
 
     public function getNodeType(): string
     {

@@ -6,9 +6,9 @@ namespace Masilia\Fixture\Bundle\Controller;
 
 use Ibexa\Contracts\Core\Repository\Repository;
 
-final class SudoInController
+final readonly class SudoInController
 {
-    public function __construct(private readonly Repository $repository)
+    public function __construct(private Repository $repository)
     {
     }
 

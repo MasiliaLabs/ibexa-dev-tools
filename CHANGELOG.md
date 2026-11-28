@@ -5,5 +5,6 @@ All notable changes to `masilia/ibexa-dev-tools` are documented here. The format
 ## [Unreleased]
 
 ### Added
-- `config/phpstan.neon`: level 8 and the strict rules, shared by the Masilia packages.
+- `config/phpstan.neon`: level 8, bleeding edge and the strict rules, shared by the Masilia packages.
 - The PHPStan rule `masilia.noSudoInRequestLayer`: `Repository::sudo()` is refused in the namespaces `Controller` and `Templating`.
+- `CsFixerConfig::create()` and `RectorConfig::create()`: the PHP CS Fixer (`@Symfony`, `@PHP83Migration`) and Rector (PHP 8.3, Symfony and Doctrine attributes) presets of the packages.

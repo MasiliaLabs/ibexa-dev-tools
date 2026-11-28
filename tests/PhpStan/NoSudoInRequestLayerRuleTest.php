@@ -18,7 +18,7 @@ final class NoSudoInRequestLayerRuleTest extends RuleTestCase
 
     public function testSudoInAControllerIsReported(): void
     {
-        $this->analyse([__DIR__ . '/data/repository-stub.php', __DIR__ . '/data/Controller/SudoInController.php'], [
+        $this->analyse([__DIR__.'/data/repository-stub.php', __DIR__.'/data/Controller/SudoInController.php'], [
             [
                 'Masilia\Fixture\Bundle\Controller\SudoInController calls Repository::sudo(): permissions must not be lifted in code that answers a request.',
                 17,
@@ -28,11 +28,11 @@ final class NoSudoInRequestLayerRuleTest extends RuleTestCase
 
     public function testSudoInAnInstallerIsAllowed(): void
     {
-        $this->analyse([__DIR__ . '/data/repository-stub.php', __DIR__ . '/data/Site/SudoInInstaller.php'], []);
+        $this->analyse([__DIR__.'/data/repository-stub.php', __DIR__.'/data/Site/SudoInInstaller.php'], []);
     }
 
     public function testAnotherSudoMethodInAControllerIsAllowed(): void
     {
-        $this->analyse([__DIR__ . '/data/Controller/OtherSudoInController.php'], []);
+        $this->analyse([__DIR__.'/data/Controller/OtherSudoInController.php'], []);
     }
 }

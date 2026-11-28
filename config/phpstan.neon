@@ -7,7 +7,8 @@
 #           - src
 #
 includes:
-    - ../vendor/phpstan/phpstan-strict-rules/rules.neon
+    - %rootDir%/conf/bleedingEdge.neon
+    - %rootDir%/../../phpstan/phpstan-strict-rules/rules.neon
 
 parameters:
     level: 8

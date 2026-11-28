@@ -1,0 +1,21 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Masilia\DevTools;
+
+use Rector\Configuration\RectorConfigBuilder;
+
+/** The Rector sets of the Masilia packages. From a package: `return Masilia\DevTools\RectorConfig::create(__DIR__);` in its `rector.php`. */
+final class RectorConfig
+{
+    /** @param list<string> $directories relative to $root */
+    public static function create(string $root, array $directories = ['src', 'tests']): RectorConfigBuilder
+    {
+        return \Rector\Config\RectorConfig::configure()
+            ->withPaths(array_map(static fn (string $directory): string => $root.'/'.$directory, $directories))
+            ->withPhpSets(php83: true)
+            ->withAttributesSets(symfony: true, doctrine: true)
+            ->withComposerBased(symfony: true, doctrine: true, phpunit: true);
+    }
+}

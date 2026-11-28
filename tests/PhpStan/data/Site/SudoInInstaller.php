@@ -6,9 +6,9 @@ namespace Masilia\Fixture\Bundle\Site;
 
 use Ibexa\Contracts\Core\Repository\Repository;
 
-final class SudoInInstaller
+final readonly class SudoInInstaller
 {
-    public function __construct(private readonly Repository $repository)
+    public function __construct(private Repository $repository)
     {
     }
 
