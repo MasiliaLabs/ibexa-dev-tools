@@ -38,6 +38,8 @@ jobs:
                   extensions: ${{ inputs.extensions }}
                   coverage: none
             - run: composer validate --strict
+            # A library has no allow-plugins of its own: allow the plugins of its dependencies on this throwaway checkout only.
+            - run: composer config --no-plugins allow-plugins true
             - run: composer update --no-interaction --prefer-dist --no-progress --prefer-stable ${{ matrix.dependencies == 'lowest' && '--prefer-lowest' || '' }}
             # Vulnerabilities fail the build; abandoned packages (transitive, e.g. from Ibexa) are only reported.
             - run: composer audit --abandoned=report
