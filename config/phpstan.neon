@@ -1,0 +1,20 @@
+# What a Masilia package includes from its phpstan.neon.dist:
+#
+#   includes:
+#       - vendor/masilia/ibexa-dev-tools/config/phpstan.neon
+#   parameters:
+#       paths:
+#           - src
+#
+includes:
+    - ../vendor/phpstan/phpstan-strict-rules/rules.neon
+
+parameters:
+    level: 8
+    reportUnmatchedIgnoredErrors: true
+
+services:
+    -
+        class: Masilia\DevTools\PhpStan\NoSudoInRequestLayerRule
+        tags:
+            - phpstan.rules.rule
