@@ -42,5 +42,8 @@ jobs:
             - run: composer audit
             - run: vendor/bin/phpunit
             - run: vendor/bin/phpstan analyse --memory-limit=${{ inputs.phpstan-memory }} --no-progress
-            - run: vendor/bin/php-cs-fixer fix --dry-run --diff
-            - run: vendor/bin/rector process --dry-run --no-progress-bar
+            # Run once the package has adopted the presets (a .php-cs-fixer.dist.php / rector.php).
+            - if: hashFiles('.php-cs-fixer.dist.php') != ''
+              run: vendor/bin/php-cs-fixer fix --dry-run --diff
+            - if: hashFiles('rector.php') != ''
+              run: vendor/bin/rector process --dry-run --no-progress-bar
