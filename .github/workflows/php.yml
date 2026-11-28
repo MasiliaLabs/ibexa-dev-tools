@@ -39,7 +39,8 @@ jobs:
                   coverage: none
             - run: composer validate --strict
             - run: composer update --no-interaction --prefer-dist --no-progress --prefer-stable ${{ matrix.dependencies == 'lowest' && '--prefer-lowest' || '' }}
-            - run: composer audit
+            # Vulnerabilities fail the build; abandoned packages (transitive, e.g. from Ibexa) are only reported.
+            - run: composer audit --abandoned=report
             - run: vendor/bin/phpunit
             - run: vendor/bin/phpstan analyse --memory-limit=${{ inputs.phpstan-memory }} --no-progress
             # Run once the package has adopted the presets (a .php-cs-fixer.dist.php / rector.php).
