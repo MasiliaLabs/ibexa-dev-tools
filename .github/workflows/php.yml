@@ -45,8 +45,9 @@ jobs:
             - run: composer audit --abandoned=report
             - run: vendor/bin/phpunit
             - run: vendor/bin/phpstan analyse --memory-limit=${{ inputs.phpstan-memory }} --no-progress
-            # Run once the package has adopted the presets (a .php-cs-fixer.dist.php / rector.php).
-            - if: hashFiles('.php-cs-fixer.dist.php') != ''
+            # Run once the package has adopted the presets (a .php-cs-fixer.dist.php / rector.php), and with the newest dependencies only:
+            # what Rector wants depends on the classes that it can read, and the oldest ones are not what the code is written against.
+            - if: matrix.dependencies == 'highest' && hashFiles('.php-cs-fixer.dist.php') != ''
               run: vendor/bin/php-cs-fixer fix --dry-run --diff
-            - if: hashFiles('rector.php') != ''
+            - if: matrix.dependencies == 'highest' && hashFiles('rector.php') != ''
               run: vendor/bin/rector process --dry-run --no-progress-bar
