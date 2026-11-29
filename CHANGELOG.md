@@ -4,6 +4,11 @@ All notable changes to `masilia/ibexa-dev-tools` are documented here. The format
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-11-29
+
+### Changed
+- The Rector preset leaves the array callables alone (`ArrayToFirstClassCallableRector`): `[$controller, 'action']` is not the same thing to the code that inspects a controller as a closure.
+
 ## [0.1.1] - 2026-11-29
 
 ### Changed
@@ -19,3 +24,4 @@ All notable changes to `masilia/ibexa-dev-tools` are documented here. The format
 
 [0.1.0]: https://github.com/MasiliaLabs/ibexa-dev-tools/releases/tag/0.1.0
 [0.1.1]: https://github.com/MasiliaLabs/ibexa-dev-tools/releases/tag/0.1.1
+[0.1.2]: https://github.com/MasiliaLabs/ibexa-dev-tools/releases/tag/0.1.2
