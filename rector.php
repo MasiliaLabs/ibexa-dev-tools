@@ -2,4 +2,4 @@
 
 declare(strict_types=1);
 
-return Masilia\DevTools\RectorConfig::create(__DIR__);
+return Masilia\DevTools\RectorConfig::create(__DIR__, exclude: ['tests/PhpStan/data']);

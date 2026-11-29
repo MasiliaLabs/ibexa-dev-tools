@@ -4,6 +4,11 @@ All notable changes to `masilia/ibexa-dev-tools` are documented here. The format
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-11-29
+
+### Changed
+- `CsFixerConfig::create()` and `RectorConfig::create()` take the paths that they do not touch (`exclude:`): the fixtures of a test are code that is wrong on purpose. 0.2.0 shipped with a fixture that the style tools had cleaned, so that its test of the rule failed; the rule is the same.
+
 ## [0.2.0] - 2026-11-29
 
 ### Added
@@ -31,3 +36,4 @@ All notable changes to `masilia/ibexa-dev-tools` are documented here. The format
 [0.1.1]: https://github.com/MasiliaLabs/ibexa-dev-tools/releases/tag/0.1.1
 [0.1.2]: https://github.com/MasiliaLabs/ibexa-dev-tools/releases/tag/0.1.2
 [0.2.0]: https://github.com/MasiliaLabs/ibexa-dev-tools/releases/tag/0.2.0
+[0.2.1]: https://github.com/MasiliaLabs/ibexa-dev-tools/releases/tag/0.2.1
