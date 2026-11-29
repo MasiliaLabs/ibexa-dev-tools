@@ -4,6 +4,11 @@ All notable changes to `masilia/ibexa-dev-tools` are documented here. The format
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-11-29
+
+### Added
+- `config/layers.neon` and the PHPStan rule `masilia.otherPackageInternals`: a Masilia package uses another one through its contracts (`Masilia\Contracts\<Package>`) only, never through the classes of its library (`Masilia\<Package>`) or of its bundle (`Masilia\Bundle\<Package>`). Opt-in: a package includes the file when it has no such import.
+
 ## [0.1.2] - 2026-11-29
 
 ### Changed
@@ -25,3 +30,4 @@ All notable changes to `masilia/ibexa-dev-tools` are documented here. The format
 [0.1.0]: https://github.com/MasiliaLabs/ibexa-dev-tools/releases/tag/0.1.0
 [0.1.1]: https://github.com/MasiliaLabs/ibexa-dev-tools/releases/tag/0.1.1
 [0.1.2]: https://github.com/MasiliaLabs/ibexa-dev-tools/releases/tag/0.1.2
+[0.2.0]: https://github.com/MasiliaLabs/ibexa-dev-tools/releases/tag/0.2.0

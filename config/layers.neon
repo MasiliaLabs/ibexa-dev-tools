@@ -1,0 +1,10 @@
+# The rule of the layers between the Masilia packages. A package that has no import of another one's classes includes it:
+#
+#   includes:
+#       - vendor/masilia/ibexa-dev-tools/config/layers.neon
+#
+services:
+    -
+        class: Masilia\DevTools\PhpStan\NoOtherPackageInternalsRule
+        tags:
+            - phpstan.rules.rule
