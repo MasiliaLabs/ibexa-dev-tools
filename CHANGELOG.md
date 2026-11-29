@@ -4,6 +4,11 @@ All notable changes to `masilia/ibexa-dev-tools` are documented here. The format
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-11-29
+
+### Changed
+- The Rector preset leaves the subscribers of events alone (`EventSubscriberToAttributeRector`): turning one into `#[AsEventListener]` changes how the service is registered.
+
 ## [0.1.0] - 2026-11-28
 
 ### Added
@@ -13,3 +18,4 @@ All notable changes to `masilia/ibexa-dev-tools` are documented here. The format
 - `CsFixerConfig::create()` and `RectorConfig::create()`: the PHP CS Fixer (`@Symfony`, `@PHP83Migration`) and Rector (PHP 8.3, Symfony and Doctrine attributes) presets of the packages.
 
 [0.1.0]: https://github.com/MasiliaLabs/ibexa-dev-tools/releases/tag/0.1.0
+[0.1.1]: https://github.com/MasiliaLabs/ibexa-dev-tools/releases/tag/0.1.1

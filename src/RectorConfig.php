@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Masilia\DevTools;
 
 use Rector\Configuration\RectorConfigBuilder;
+use Rector\Symfony\CodeQuality\Rector\Class_\EventSubscriberToAttributeRector;
 
 /** The Rector sets of the Masilia packages. From a package: `return Masilia\DevTools\RectorConfig::create(__DIR__);` in its `rector.php`. */
 final class RectorConfig
@@ -16,6 +17,8 @@ final class RectorConfig
             ->withPaths(array_map(static fn (string $directory): string => $root.'/'.$directory, $directories))
             ->withPhpSets(php83: true)
             ->withAttributesSets(symfony: true, doctrine: true)
-            ->withComposerBased(symfony: true, doctrine: true, phpunit: true);
+            ->withComposerBased(symfony: true, doctrine: true, phpunit: true)
+            // Turning a subscriber into an attribute changes how the service is registered: it is not done by a tool.
+            ->withSkip([EventSubscriberToAttributeRector::class]);
     }
 }
