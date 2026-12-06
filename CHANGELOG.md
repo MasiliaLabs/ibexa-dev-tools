@@ -4,6 +4,13 @@ All notable changes to `masilia/ibexa-dev-tools` are documented here. The format
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-12-06
+
+### Fixed
+- The comparison with the previous version leaves out the changes on a class that the new version marks `@internal`: such a class is not API, and `roave/backward-compatibility-check` reported each class that a package had just marked `@internal` (243 changes for `masilia/ibexa-ai` 3.1.0, a minor) and the removals on it as breaks, which stopped a release that changes nothing of the contracts. What is left of the report still decides: a change on a contract, or on a class that is not `@internal`, stops a patch or a minor from 1.0 on.
+
+## [1.0.2] - 2026-12-06
+
 ### Fixed
 - The check of `UPGRADE.md` looks for the section of the minor version (`1.0`) also when the tag is a pre-release (`1.0.0-rc.3` made it look for `1.0.0-rc`).
 - The comparison with the previous version is not run on this package itself: PHPStan is a phar, so the check cannot read the classes of the PHPStan rules and reports them as broken (it stopped the release workflow of 1.0.1, whose GitHub release was made).
@@ -54,7 +61,9 @@ First stable version: what the README and CONTRIBUTING list as the public surfac
 - The PHPStan rule `masilia.noSudoInRequestLayer`: `Repository::sudo()` is refused in the namespaces `Controller` and `Templating`.
 - `CsFixerConfig::create()` and `RectorConfig::create()`: the PHP CS Fixer (`@Symfony`, `@PHP83Migration`) and Rector (PHP 8.3, Symfony and Doctrine attributes) presets of the packages.
 
-[Unreleased]: https://github.com/MasiliaLabs/ibexa-dev-tools/compare/1.0.1...HEAD
+[Unreleased]: https://github.com/MasiliaLabs/ibexa-dev-tools/compare/1.0.3...HEAD
+[1.0.3]: https://github.com/MasiliaLabs/ibexa-dev-tools/compare/1.0.2...1.0.3
+[1.0.2]: https://github.com/MasiliaLabs/ibexa-dev-tools/compare/1.0.1...1.0.2
 [1.0.1]: https://github.com/MasiliaLabs/ibexa-dev-tools/compare/1.0.0...1.0.1
 [1.0.0]: https://github.com/MasiliaLabs/ibexa-dev-tools/compare/0.2.1...1.0.0
 [0.1.0]: https://github.com/MasiliaLabs/ibexa-dev-tools/releases/tag/0.1.0
