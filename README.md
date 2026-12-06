@@ -77,7 +77,7 @@ jobs:
         uses: MasiliaLabs/ibexa-dev-tools/.github/workflows/release.yml@1.0.0
 ```
 
-`release.yml`: creates the GitHub release from the section of the `CHANGELOG.md` for the tag (a version with a hyphen, `1.0.0-rc.1`, is a pre-release), refuses a release whose CHANGELOG marks a change as breaking (a bold `Breaking:` at the start of the line) without a section for it in `UPGRADE.md`, and compares the tag with the previous version (`roave/backward-compatibility-check`). A break **stops** the release when the version does not allow it (a patch, or a minor from 1.0 on); a new major, a minor before 1.0 and a pre-release may break, and the report is then information.
+`release.yml`: creates the GitHub release from the section of the `CHANGELOG.md` for the tag (a version with a hyphen, `1.0.0-rc.1`, is a pre-release), refuses a release whose CHANGELOG marks a change as breaking (a bold `Breaking:` at the start of the line) without a section for it in `UPGRADE.md`, and compares the tag with the previous version (`roave/backward-compatibility-check`). A break **stops** the release when the version does not allow it (a patch, or a minor from 1.0 on); a new major, a minor before 1.0 and a pre-release may break, and the report is then information. What the report says about a class that the new version marks `@internal` (the package's way of saying what its API is: the contracts, the configuration, the commands, the routes) is left out: such a class is not API, and marking one is a change to the declaration, not a break.
 
 ## Versions
 

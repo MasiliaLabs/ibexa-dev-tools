@@ -93,7 +93,63 @@ jobs:
                       allowed=true
                   fi
                   status=0
-                  "$(composer global config bin-dir --absolute --quiet)/roave-backward-compatibility-check" --from="$previous" --to="$GITHUB_REF_NAME" --format=github-actions || status=$?
+                  "$(composer global config bin-dir --absolute --quiet)/roave-backward-compatibility-check" --from="$previous" --to="$GITHUB_REF_NAME" --format=github-actions > roave.out || status=$?
+                  # A change on a class that the new version marks @internal is not a break of the API (it is how a package says what its
+                  # API is): it is left out of the report, and what is left decides.
+                  if [ "$status" -eq 3 ]; then
+                      status=0
+                      cat > bc-filter.py <<'PY'
+                  import json, re, sys
+
+                  # What roave reports, minus what is about a class that the new version marks @internal: such a class is not API.
+                  FQCN = re.compile(r'[A-Za-z_][A-Za-z0-9_]*(?:\\[A-Za-z_][A-Za-z0-9_]*)+')
+                  psr4 = {}
+                  for section in ('autoload',):
+                      for prefix, paths in json.load(open('composer.json')).get(section, {}).get('psr-4', {}).items():
+                          psr4[prefix] = [paths] if isinstance(paths, str) else paths
+
+
+                  def is_internal(fqcn):
+                      for prefix in sorted(psr4, key=len, reverse=True):
+                          if not fqcn.startswith(prefix):
+                              continue
+                          for directory in psr4[prefix]:
+                              path = directory.rstrip('/') + '/' + fqcn[len(prefix):].replace('\\', '/') + '.php'
+                              try:
+                                  code = open(path, encoding='utf-8').read()
+                              except OSError:
+                                  continue
+                              name = fqcn.rsplit('\\', 1)[-1]
+                              pattern = r'/\*\*(?:(?!\*/).)*?@internal(?:(?!\*/).)*?\*/(?:(?!\*/)[^;{])*?\b(?:(?:final|abstract|readonly)\s+)*(?:class|interface|trait|enum)\s+' + re.escape(name) + r'\b'
+                              if re.search(pattern, code, re.S):
+                                  return True
+                      return False
+
+
+                  remaining = []
+                  ignored = 0
+                  for line in sys.stdin:
+                      line = line.rstrip('\n')
+                      match = re.match(r'^::error(?: [^:]*)?::(.*)$', line) or re.match(r'^##\[error\](.*)$', line)
+                      if not match:
+                          continue
+                      message = match.group(1)
+                      found = FQCN.search(message)
+                      if found and is_internal(found.group(0)):
+                          ignored += 1
+                      else:
+                          remaining.append(message)
+
+                  for message in remaining:
+                      print('::error::' + message)
+                  if ignored:
+                      print('::notice::%d change(s) on classes that are marked @internal are not API and were left out.' % ignored)
+                  sys.exit(1 if remaining else 0)
+                  PY
+                      python3 bc-filter.py < roave.out || status=3
+                  else
+                      cat roave.out
+                  fi
                   if [ "$status" -ne 0 ] && [ "$allowed" = true ]; then
                       echo "::notice::$GITHUB_REF_NAME breaks something compared with $previous, and its version allows it."
                       exit 0
