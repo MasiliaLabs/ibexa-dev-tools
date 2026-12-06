@@ -4,6 +4,11 @@ All notable changes to `masilia/ibexa-dev-tools` are documented here. The format
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-06
+
+### Fixed
+- The check of `UPGRADE.md` in the release workflow reacts to the bold marker that the CHANGELOGs use for a breaking change, not to the word anywhere in the notes: the notes of 1.0.0 describe the check, and it stopped their own release (the tag exists; the GitHub release of 1.0.0 is created by hand with the same notes).
+
 ## [1.0.0] - 2026-12-06
 
 First stable version: what the README and CONTRIBUTING list as the public surface is now covered by Semantic Versioning (`CsFixerConfig`, `RectorConfig`, `KitImports\ImportChecker`, the PHPStan rules and their identifiers, `config/`, `bin/masilia-check-kit-imports`, the inputs and jobs of the workflows).
@@ -45,7 +50,8 @@ First stable version: what the README and CONTRIBUTING list as the public surfac
 - The PHPStan rule `masilia.noSudoInRequestLayer`: `Repository::sudo()` is refused in the namespaces `Controller` and `Templating`.
 - `CsFixerConfig::create()` and `RectorConfig::create()`: the PHP CS Fixer (`@Symfony`, `@PHP83Migration`) and Rector (PHP 8.3, Symfony and Doctrine attributes) presets of the packages.
 
-[Unreleased]: https://github.com/MasiliaLabs/ibexa-dev-tools/compare/1.0.0...HEAD
+[Unreleased]: https://github.com/MasiliaLabs/ibexa-dev-tools/compare/1.0.1...HEAD
+[1.0.1]: https://github.com/MasiliaLabs/ibexa-dev-tools/compare/1.0.0...1.0.1
 [1.0.0]: https://github.com/MasiliaLabs/ibexa-dev-tools/compare/0.2.1...1.0.0
 [0.1.0]: https://github.com/MasiliaLabs/ibexa-dev-tools/releases/tag/0.1.0
 [0.1.1]: https://github.com/MasiliaLabs/ibexa-dev-tools/releases/tag/0.1.1

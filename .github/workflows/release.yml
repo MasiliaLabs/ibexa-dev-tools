@@ -39,11 +39,12 @@ jobs:
               run: |
                   awk -v v="$GITHUB_REF_NAME" 'index($0, "## [" v "]") == 1 { f = 1; next } /^## \[/ { f = 0 } f' CHANGELOG.md > notes.md
                   test -s notes.md || echo "See CHANGELOG.md" > notes.md
-            # A release that breaks something must say what to change: its minor version has a section in UPGRADE.md.
+            # A release that breaks something must say what to change: its minor version has a section in UPGRADE.md. The CHANGELOG marks
+            # such a change with the bold word that this test looks for (not the plain word: a line may talk about the check itself).
             - name: Upgrade notes
               run: |
                   minor="${GITHUB_REF_NAME%.*}"
-                  if grep -qi 'breaking' notes.md && ! grep -q "to $minor" UPGRADE.md 2>/dev/null; then
+                  if grep -q '\*\*Breaking' notes.md && ! grep -q "to $minor" UPGRADE.md 2>/dev/null; then
                       echo "::error::The CHANGELOG of $GITHUB_REF_NAME says Breaking, but UPGRADE.md has no section 'From ... to $minor'."
                       exit 1
                   fi
