@@ -43,7 +43,7 @@ jobs:
             # such a change with the bold word that this test looks for (not the plain word: a line may talk about the check itself).
             - name: Upgrade notes
               run: |
-                  minor="${GITHUB_REF_NAME%.*}"
+                  minor=$(echo "$GITHUB_REF_NAME" | sed -E 's/^([0-9]+\.[0-9]+).*/\1/')
                   if grep -q '\*\*Breaking' notes.md && ! grep -q "to $minor" UPGRADE.md 2>/dev/null; then
                       echo "::error::The CHANGELOG of $GITHUB_REF_NAME says Breaking, but UPGRADE.md has no section 'From ... to $minor'."
                       exit 1

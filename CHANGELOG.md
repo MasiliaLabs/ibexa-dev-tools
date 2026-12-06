@@ -5,6 +5,7 @@ All notable changes to `masilia/ibexa-dev-tools` are documented here. The format
 ## [Unreleased]
 
 ### Fixed
+- The check of `UPGRADE.md` looks for the section of the minor version (`1.0`) also when the tag is a pre-release (`1.0.0-rc.3` made it look for `1.0.0-rc`).
 - The comparison with the previous version is not run on this package itself: PHPStan is a phar, so the check cannot read the classes of the PHPStan rules and reports them as broken (it stopped the release workflow of 1.0.1, whose GitHub release was made).
 
 ## [1.0.1] - 2026-12-06
