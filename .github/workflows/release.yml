@@ -62,8 +62,10 @@ jobs:
     # What a version promises is compared with the previous one (roave/backward-compatibility-check). It stops the release when
     # the version does not allow a break: a patch or a minor from 1.0 on. A new major, a minor before 1.0 and a pre-release
     # (1.0.0-rc.1) may break: the report is then only information, and the CHANGELOG says what breaks (**Breaking:**).
+    # Not for this package itself: PHPStan is a phar, so the check cannot read the classes of its rules and reports them all as broken.
     compatibility:
         name: Compatibility with the previous version
+        if: github.repository != 'MasiliaLabs/ibexa-dev-tools'
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v4

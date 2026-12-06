@@ -4,6 +4,9 @@ All notable changes to `masilia/ibexa-dev-tools` are documented here. The format
 
 ## [Unreleased]
 
+### Fixed
+- The comparison with the previous version is not run on this package itself: PHPStan is a phar, so the check cannot read the classes of the PHPStan rules and reports them as broken (it stopped the release workflow of 1.0.1, whose GitHub release was made).
+
 ## [1.0.1] - 2026-12-06
 
 ### Fixed
