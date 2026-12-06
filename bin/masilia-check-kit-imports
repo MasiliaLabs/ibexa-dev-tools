@@ -1,0 +1,31 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+// usage: vendor/bin/masilia-check-kit-imports [path ...]   (default: src)
+// Refuses the imports of masilia/ibexa-admin-kit that are not one of its public entry points.
+
+use Masilia\DevTools\KitImports\ImportChecker;
+
+foreach ([__DIR__.'/../vendor/autoload.php', __DIR__.'/../../../autoload.php'] as $autoload) {
+    if (is_file($autoload)) {
+        require $autoload;
+
+        break;
+    }
+}
+
+$paths = \array_slice($argv, 1) ?: ['src'];
+$violations = (new ImportChecker())->findInPaths($paths);
+
+foreach ($violations as $violation) {
+    fwrite(\STDERR, \sprintf("%s:%d: '%s' is not a public entry point of the kit (use %s)\n", $violation['file'], $violation['line'], $violation['specifier'], implode(', ', ImportChecker::ENTRY_POINTS)));
+}
+
+if ([] !== $violations) {
+    fwrite(\STDERR, \sprintf("%d import(s) go round the entry points of masilia/ibexa-admin-kit.\n", \count($violations)));
+    exit(1);
+}
+
+echo "The imports of masilia/ibexa-admin-kit use its entry points only.\n";

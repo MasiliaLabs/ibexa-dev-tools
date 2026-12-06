@@ -4,7 +4,7 @@ name: PHP quality
 #
 #   jobs:
 #       php:
-#           uses: MasiliaLabs/ibexa-dev-tools/.github/workflows/php.yml@main
+#           uses: MasiliaLabs/ibexa-dev-tools/.github/workflows/php.yml@1.0.0
 #           with:
 #               extensions: curl, dom, gd, intl, pdo_mysql, sodium, xsl
 #

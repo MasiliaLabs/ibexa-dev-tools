@@ -8,6 +8,11 @@
         "rector"
     ],
     "homepage": "https://github.com/MasiliaLabs/ibexa-dev-tools",
+    "support": {
+        "issues": "https://github.com/MasiliaLabs/ibexa-dev-tools/issues",
+        "source": "https://github.com/MasiliaLabs/ibexa-dev-tools",
+        "security": "https://github.com/MasiliaLabs/ibexa-dev-tools/security/policy"
+    },
     "license": "MIT",
     "authors": [
         {
@@ -16,8 +21,11 @@
         }
     ],
     "type": "library",
+    "bin": [
+        "bin/masilia-check-kit-imports"
+    ],
     "require": {
-        "php": ">=8.3",
+        "php": "^8.3",
         "friendsofphp/php-cs-fixer": "^3.64",
         "phpstan/phpstan": "^2.1",
         "phpstan/phpstan-strict-rules": "^2.0",
@@ -44,6 +52,11 @@
     },
     "config": {
         "sort-packages": true
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.0.x-dev"
+        }
     },
     "minimum-stability": "stable"
 }

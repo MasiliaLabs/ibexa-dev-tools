@@ -1,0 +1,98 @@
+name: Release
+
+# Reusable workflow of the Masilia packages: the GitHub release of a tag, and the comparison of the tag with the previous version.
+# From a package, `.github/workflows/release.yml`:
+#
+#   name: Release
+#   on:
+#       push:
+#           tags: ['[0-9]*']
+#   permissions:
+#       contents: write
+#   jobs:
+#       release:
+#           uses: MasiliaLabs/ibexa-dev-tools/.github/workflows/release.yml@1.0.0
+#           with:
+#               extensions: curl, dom, gd, intl, pdo_mysql, sodium, xsl
+#
+# It also releases this package itself (the `on: push` below).
+on:
+    push:
+        tags: ['[0-9]*']
+    workflow_call:
+        inputs:
+            extensions:
+                type: string
+                default: curl, dom, intl, mbstring, pdo_mysql, sodium, xsl
+
+permissions:
+    contents: write
+
+jobs:
+    release:
+        name: GitHub release
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            # The notes of the release are the section of the CHANGELOG for this version.
+            - name: Release notes
+              run: |
+                  awk -v v="$GITHUB_REF_NAME" 'index($0, "## [" v "]") == 1 { f = 1; next } /^## \[/ { f = 0 } f' CHANGELOG.md > notes.md
+                  test -s notes.md || echo "See CHANGELOG.md" > notes.md
+            # A release that breaks something must say what to change: its minor version has a section in UPGRADE.md.
+            - name: Upgrade notes
+              run: |
+                  minor="${GITHUB_REF_NAME%.*}"
+                  if grep -qi 'breaking' notes.md && ! grep -q "to $minor" UPGRADE.md 2>/dev/null; then
+                      echo "::error::The CHANGELOG of $GITHUB_REF_NAME says Breaking, but UPGRADE.md has no section 'From ... to $minor'."
+                      exit 1
+                  fi
+            # A version with a hyphen (1.0.0-rc.1) is a pre-release.
+            - name: Create the release
+              run: |
+                  flags=""
+                  case "$GITHUB_REF_NAME" in
+                      *-*) flags="--prerelease" ;;
+                  esac
+                  gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md --verify-tag $flags
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    # What a version promises is compared with the previous one (roave/backward-compatibility-check). It stops the release when
+    # the version does not allow a break: a patch or a minor from 1.0 on. A new major, a minor before 1.0 and a pre-release
+    # (1.0.0-rc.1) may break: the report is then only information, and the CHANGELOG says what breaks (**Breaking:**).
+    compatibility:
+        name: Compatibility with the previous version
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  fetch-depth: 0
+            - uses: shivammathur/setup-php@v2
+              with:
+                  php-version: '8.3'
+                  extensions: ${{ inputs.extensions || 'curl, dom, intl, mbstring, pdo_mysql, sodium, xsl' }}
+                  coverage: none
+            - run: composer global require roave/backward-compatibility-check --no-interaction --no-progress
+            - name: Compare with the previous version
+              run: |
+                  previous=$(git describe --tags --abbrev=0 "$GITHUB_REF_NAME^" 2>/dev/null || true)
+                  if [ -z "$previous" ]; then
+                      echo "There is no previous version to compare with."
+                      exit 0
+                  fi
+                  current="${GITHUB_REF_NAME%%-*}"
+                  IFS=. read -r major minor _ <<< "$current"
+                  IFS=. read -r previous_major previous_minor _ <<< "${previous%%-*}"
+                  allowed=false
+                  case "$GITHUB_REF_NAME" in *-*) allowed=true ;; esac
+                  if [ "$major" -gt "$previous_major" ] || { [ "$major" -eq 0 ] && [ "$minor" -gt "$previous_minor" ]; }; then
+                      allowed=true
+                  fi
+                  status=0
+                  "$(composer global config bin-dir --absolute --quiet)/roave-backward-compatibility-check" --from="$previous" --to="$GITHUB_REF_NAME" --format=github-actions || status=$?
+                  if [ "$status" -ne 0 ] && [ "$allowed" = true ]; then
+                      echo "::notice::$GITHUB_REF_NAME breaks something compared with $previous, and its version allows it."
+                      exit 0
+                  fi
+                  exit "$status"
