@@ -22,6 +22,10 @@ jobs:
     php:
         name: PHP ${{ matrix.php }} (${{ matrix.dependencies }})
         runs-on: ubuntu-latest
+        env:
+            # Ibexa 5.0 requires api-platform/core ~4.1.18, and every version it accepts is now covered by a security advisory: Composer would
+            # refuse to resolve any package that depends on ibexa/rest. What a package ships is still audited below (reported, not fatal).
+            COMPOSER_NO_SECURITY_BLOCKING: 1
         strategy:
             fail-fast: false
             matrix:
@@ -41,8 +45,10 @@ jobs:
             # A library has no allow-plugins of its own: allow the plugins of its dependencies on this throwaway checkout only.
             - run: composer config --no-plugins allow-plugins true
             - run: composer update --no-interaction --prefer-dist --no-progress --prefer-stable ${{ matrix.dependencies == 'lowest' && '--prefer-lowest' || '' }}
-            # Vulnerabilities fail the build; abandoned packages (transitive, e.g. from Ibexa) are only reported.
+            # Reported in the log and as an annotation, not fatal: the advisories that block today are on a dependency that Ibexa pins (see above).
+            # Make it fatal again (remove continue-on-error) when Ibexa allows a release of api-platform/core without advisories.
             - run: composer audit --abandoned=report
+              continue-on-error: true
             - run: vendor/bin/phpunit
             - run: vendor/bin/phpstan analyse --memory-limit=${{ inputs.phpstan-memory }} --no-progress
             # Run once the package has adopted the presets (a .php-cs-fixer.dist.php / rector.php), and with the newest dependencies only:
