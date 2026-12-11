@@ -4,7 +4,12 @@ All notable changes to `masilia/ibexa-dev-tools` are documented here. The format
 
 ## [Unreleased]
 
-## [1.0.4] - 2026-12-11
+## [1.0.5] - 2026-12-11
+
+### Fixed
+- The comparison with the previous version (`release.yml`) resolves again: `roave/backward-compatibility-check` runs its own `composer update` and ignored `COMPOSER_NO_SECURITY_BLOCKING`, so the release of every package that depends on `ibexa/rest` failed on the `api-platform/core` advisories.
+- Both workflows now ignore **only the eight advisories** of `api-platform/core` 4.1 (the line that `ibexa/rest` pins; the fixes are in 4.3.22, 4.4.11 and 5.0.11) with `policy.advisories.ignore-id`, set in the global `config.json` of the runner. This replaces `COMPOSER_NO_SECURITY_BLOCKING` and the non-fatal audit of 1.0.4: **`composer audit` fails the build again** for any other advisory, and the eight are still listed as ignored in its output. Remove the step when `ibexa/rest` allows a fixed `api-platform/core`.
+ - 2026-12-11
 
 ### Fixed
 - `php.yml` resolves again: `ibexa/rest` (so every package that needs it) requires `api-platform/core ~4.1.18`, and all the versions it accepts are now covered by security advisories, so Composer refused to install anything (`COMPOSER_NO_SECURITY_BLOCKING=1` on the job). **The audit step is no longer fatal** (`continue-on-error`) for the same reason: it reports the advisories and the build goes on. Both are to be reverted when Ibexa moves to a version of `api-platform/core` without advisories.
@@ -66,7 +71,8 @@ First stable version: what the README and CONTRIBUTING list as the public surfac
 - The PHPStan rule `masilia.noSudoInRequestLayer`: `Repository::sudo()` is refused in the namespaces `Controller` and `Templating`.
 - `CsFixerConfig::create()` and `RectorConfig::create()`: the PHP CS Fixer (`@Symfony`, `@PHP83Migration`) and Rector (PHP 8.3, Symfony and Doctrine attributes) presets of the packages.
 
-[Unreleased]: https://github.com/MasiliaLabs/ibexa-dev-tools/compare/1.0.4...HEAD
+[Unreleased]: https://github.com/MasiliaLabs/ibexa-dev-tools/compare/1.0.5...HEAD
+[1.0.5]: https://github.com/MasiliaLabs/ibexa-dev-tools/compare/1.0.4...1.0.5
 [1.0.4]: https://github.com/MasiliaLabs/ibexa-dev-tools/compare/1.0.3...1.0.4
 [1.0.3]: https://github.com/MasiliaLabs/ibexa-dev-tools/compare/1.0.2...1.0.3
 [1.0.2]: https://github.com/MasiliaLabs/ibexa-dev-tools/compare/1.0.1...1.0.2
