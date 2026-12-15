@@ -4,6 +4,11 @@ All notable changes to `masilia/ibexa-dev-tools` are documented here. The format
 
 ## [Unreleased]
 
+## [1.0.7] - 2026-12-15
+
+### Fixed
+- The *Compatibility with the previous version* job of `release.yml` runs on PHP 8.4: the latest `roave/backward-compatibility-check` (8.27) requires PHP `~8.4 || ~8.5`, so on 8.3 Composer fell back to old releases that cannot be installed (or that `azjezz/psl` advisories block) and the job failed on every release (seen on `ibexa-blocks` 0.15.0). The packages still run their own tests on PHP 8.3.
+
 ## [1.0.6] - 2026-12-11
 
 ### Fixed
@@ -76,7 +81,8 @@ First stable version: what the README and CONTRIBUTING list as the public surfac
 - The PHPStan rule `masilia.noSudoInRequestLayer`: `Repository::sudo()` is refused in the namespaces `Controller` and `Templating`.
 - `CsFixerConfig::create()` and `RectorConfig::create()`: the PHP CS Fixer (`@Symfony`, `@PHP83Migration`) and Rector (PHP 8.3, Symfony and Doctrine attributes) presets of the packages.
 
-[Unreleased]: https://github.com/MasiliaLabs/ibexa-dev-tools/compare/1.0.6...HEAD
+[Unreleased]: https://github.com/MasiliaLabs/ibexa-dev-tools/compare/1.0.7...HEAD
+[1.0.7]: https://github.com/MasiliaLabs/ibexa-dev-tools/compare/1.0.6...1.0.7
 [1.0.6]: https://github.com/MasiliaLabs/ibexa-dev-tools/compare/1.0.5...1.0.6
 [1.0.5]: https://github.com/MasiliaLabs/ibexa-dev-tools/compare/1.0.4...1.0.5
 [1.0.4]: https://github.com/MasiliaLabs/ibexa-dev-tools/compare/1.0.3...1.0.4

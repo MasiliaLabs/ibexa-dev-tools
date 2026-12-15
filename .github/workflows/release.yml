@@ -73,7 +73,8 @@ jobs:
                   fetch-depth: 0
             - uses: shivammathur/setup-php@v2
               with:
-                  php-version: '8.3'
+                  # 8.4: the latest roave/backward-compatibility-check requires PHP ~8.4 || ~8.5; it reads classes of every supported PHP.
+                  php-version: '8.4'
                   extensions: ${{ inputs.extensions || 'curl, dom, intl, mbstring, pdo_mysql, sodium, xsl' }}
                   coverage: none
             # Ibexa 5.0 requires api-platform/core ~4.1.18 (ibexa/rest), and every 4.1 release is covered by these ten advisories (the fixes
